@@ -1,0 +1,12 @@
+[project]
+name = "supplier-alignment-tracker"
+version = "1.0.0"
+description = "Measure supplier alignment for the SBTi Corporate Net-Zero Standard V2 from an AP extract"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "openpyxl", "rapidfuzz>=3.0", "pydantic>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
