@@ -2,7 +2,7 @@
 
 **Which of your suppliers are actually on track for net zero?** This tool answers that from a standard accounts payable export, for the supplier alignment target in the SBTi Corporate Net-Zero Standard V2, and keeps an audit trail for every number.
 
-**Live demo and case study:** [parv-sharma portfolio](https://parv-develops.github.io/portfolio/projects/supplier-alignment-tracker/) · **Author:** Parv Sharma
+**Live demo and case study:** [parv-sharma portfolio](https://parvsharmaportfolio.netlify.app/projects/supplier-alignment-tracker/) · **Author:** Parv Sharma
 
 > The demo company, Northwall Digital Ltd, is fictional and its invoice amounts are invented. Real vendor names are used only so the matcher has real public target data to match against. Supplier target data: Science Based Targets initiative, Target Dashboard, retrieved 20 Dec 2026.
 
