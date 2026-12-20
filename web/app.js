@@ -25,10 +25,10 @@
   function kpis(s) {
     const gap = Math.max(0, 0.70 - s.aligned_share_emissions);
     $("#kpis").innerHTML = [
-      [pct(s.aligned_share_emissions), "of estimated Scope 3 comes from suppliers with validated 1.5°C targets"],
-      [pct(s.aligned_share_spend), "of Scope 3 spend is with those suppliers"],
-      [`${s.aligned_count} of ${s.suppliers}`, "suppliers aligned on SBTi data alone"],
-      [fmt(gap * 100, 1) + " pts", "short of the 70% example milestone for 2035"],
+      [pct(s.aligned_share_emissions), "of emissions come from suppliers on track"],
+      [pct(s.aligned_share_spend), "of spend is with suppliers on track"],
+      [`${s.aligned_count} of ${s.suppliers}`, "suppliers on track"],
+      [fmt(gap * 100, 1) + " pts", "short of the 70% goal for 2035"],
     ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   }
 
