@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Alignment Tracker | Check your suppliers against SBTi V2</title>
+<meta name="description" content="Upload your supplier spend and see what share sits with suppliers on track for net zero under the SBTi Net-Zero Standard V2. Free, runs in your browser.">
+<meta property="og:title" content="Supplier Alignment Tracker">
+<meta property="og:description" content="What share of your supplier spend is on track for net zero? Check it against 16,335 companies in the SBTi data, in your browser.">
+<meta property="og:image" content="https://supplier-alignment-tracker.netlify.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .topbar { position: sticky; top: 0; z-index: 30; background: #0e2a23; color: #dfeee8; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .logo svg { width: 26px; height: 26px; }
+  .topbar nav { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+  .topbar nav a { color: #b9d3ca; text-decoration: none; }
+  .topbar nav a:hover { color: #fff; }
+  .topbar nav .by { color: #fff; border: 1px solid #2e5a4d; padding: 6px 12px; border-radius: 999px; }
+  .hero { background: radial-gradient(1200px 500px at 85% -10%, #1d5a49 0%, transparent 60%), #0e2a23; color: #dfeee8; padding: 64px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .hero .eyebrow { color: #7fe3bc; }
+  .hero h1 { color: #fff; font-size: clamp(34px, 4.2vw, 50px); margin: 0 0 16px; }
+  .hero p.lede { color: #b9d3ca; font-size: 18px; }
+  .ticks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; font-size: 15px; color: #dfeee8; }
+  .ticks li::before { content: "✓"; color: #7fe3bc; font-weight: 700; margin-right: 10px; }
+  .upcard { background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .upcard h2 { font-size: 20px; margin: 0 0 4px; }
+  .upcard .drop { margin-top: 14px; padding: 30px 18px; }
+  .upcard .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .upcard .row .btn { font-size: 14px; }
+  .upcard code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  #userOut:empty { display: none; }
+  #userOut { padding: 48px 0 8px; }
+  .res-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .res-head h2 { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chipbtn { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .chipbtn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .tabs-title .pill { font-size: 13px; background: #fbf1e6; padding: 3px 10px; border-radius: 999px; }
+  .credit { background: #0e2a23; color: #b9d3ca; padding: 40px 0; font-size: 14px; }
+  .credit .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .credit a { color: #fff; }
+  .credit b { color: #fff; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .topbar nav a:not(.by) { display: none; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#7fe3bc" stroke-width="3"/><path d="M16 2a14 14 0 0 1 0 28z" fill="#7fe3bc"/></svg>Supplier Alignment Tracker</a>
+  <nav><a href="#demo">Demo results</a><a href="#how">How it works</a><a href="https://github.com/parv-develops/supplier-alignment-tracker">GitHub</a><a class="by" href="https://parvsharmaportfolio.netlify.app">by Parv Sharma</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">For the SBTi Corporate Net-Zero Standard V2</div>
+    <h1>How much of your supplier spend is on track for net zero?</h1>
+    <p class="lede">V2 asks companies to report the share of tier 1 suppliers actively transitioning, with an example milestone of 70% by 2035. Drop in your supplier list and get the answer in seconds.</p>
+    <ul class="ticks">
+      <li>Checked against 16,335 companies in the SBTi Target Dashboard</li>
+      <li>A status and a reason for every supplier, borderline matches flagged</li>
+      <li>Runs entirely in your browser: nothing is uploaded</li>
+    </ul>
+  </div>
+  <div class="upcard" id="try">
+    <h2>Check your suppliers</h2>
+    <p class="small muted">A CSV with a <code>supplier</code> column and a <code>spend_eur</code> column. Add <code>parent_group</code> to improve matching.</p>
+    <div class="drop" id="drop">
+      <p style="margin:0"><b>Drop a CSV here</b> or <label for="file" style="color:var(--accent);cursor:pointer;text-decoration:underline">choose a file</label></p>
+      <input id="file" type="file" accept=".csv,text/csv">
+    </div>
+    <div class="row"><a class="btn" href="#" id="runSample">Try it with example suppliers</a><a class="btn ghost" href="downloads/template.csv" download>Download the template</a></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div id="userOut"></div></div>
+
+<section id="demo"><div class="wrap">
+  <div class="tabs-title"><h2 style="margin:0">Worked example: Northwall Digital</h2><span class="pill">Fictional company, real SBTi data</span></div>
+  <p class="lede" style="margin-top:10px">The full pipeline on a messy accounts payable export: 461 invoice lines, 50 suppliers after grouping, €15.5m of Scope 3 spend.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel">
+    <h3>Estimated Scope 3 by supplier status</h3>
+    <p class="muted small">Spend-based tCO2e. Share of the total in each status.</p>
+    <div id="stack"></div>
+    <div class="legend" id="legend1"></div>
+  </div>
+  <div class="panel">
+    <h3>The 15 suppliers carrying the most emissions</h3>
+    <p class="muted small">Hover a bar for spend, status and reason.</p>
+    <div class="legend" id="legend2"></div>
+    <div id="bars"></div>
+  </div>
+  <div class="three" style="margin-top:28px">
+    <p><b>One supplier decides the number.</b> Amazon Web Services carries 21% of estimated Scope 3, and Amazon's SBTi commitment shows as removed. If Amazon's own targets pass the V2 test, the aligned share rises from 54% to 75%. The first job is one evidence check, not fifty emails.</p>
+    <p><b>Business travel is the next gap.</b> Aer Lingus carries 11%. Its parent, IAG, isn't in the SBTi data and the closest candidate was a different company, so it went to review instead of being counted.</p>
+    <p><b>Ask small suppliers for little.</b> The small Irish suppliers carry 7.8% between them. For these, the right ask is VSME-level energy and emissions data.</p>
+  </div>
+  <div class="panel">
+    <h3>Engagement list</h3>
+    <p class="muted small">Suppliers not yet aligned, ranked by the emissions they carry.</p>
+    <div class="table-wrap"><table id="engage"><thead><tr><th>Supplier</th><th>Status</th><th class="num">tCO2e</th><th class="num">Share</th><th>Next step</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Clean</b>Schema checks, duplicate lines removed, credit notes netted, currencies converted at ECB 2025 averages.</li>
+    <li><b>Group names</b>"AWS EMEA SARL" and "Amazon Web Services EMEA" become one supplier. Borderline pairs go to a review queue.</li>
+    <li><b>Estimate Scope 3</b>Spend-based, mapped to GHG Protocol categories. Electricity is left out because it belongs in Scope 2.</li>
+    <li><b>Match targets</b>Each supplier is matched to 16,335 companies in the SBTi data, with parent-group links a reviewer can challenge.</li>
+    <li><b>Test against V2</b>Five statuses, from aligned at 1.5°C to evidence needed, each with its reason.</li>
+    <li><b>Rank and report</b>An engagement list ordered by emissions, plus an audit workbook with full lineage.</li>
+  </ol>
+  <h3 style="margin-top:40px">Built to survive an audit</h3>
+  <div class="kpis" id="dq"></div>
+  <div class="two">
+    <div class="panel" style="margin:0">
+      <h3>Review queue</h3>
+      <p class="muted small">Judgement calls the tool refused to make on its own.</p>
+      <div class="table-wrap"><table id="review"><thead><tr><th>Item</th><th>Why it needs a person</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>The audit workbook</h3>
+      <p class="small">Seven sheets: summary, suppliers, engagement list, line-level lineage (invoice to factor to tCO2e), issues log, review queue, and method and sources.</p>
+      <p><a class="btn" href="downloads/supplier_alignment_audit_workbook.xlsx" download>Download the workbook</a></p>
+    </div>
+  </div>
+  <h3 style="margin-top:40px">Limits</h3>
+  <ul class="small">
+    <li>Spend-based factors (US EPA v1.3.0) are for screening: they show where emissions probably sit, not what they are.</li>
+    <li>V2 also counts suppliers with credible targets outside the SBTi. Those show as "evidence needed" until someone checks their published targets.</li>
+    <li>Name matching is never perfect, which is why every row carries a reason and borderline matches are flagged.</li>
+  </ul>
+</div></section>
+
+<footer class="credit"><div class="wrap">
+  <span>Built by <b>Parv Sharma</b>, sustainability analyst in Dublin. <a href="https://parvsharmaportfolio.netlify.app">Portfolio</a> · <a href="https://github.com/parv-develops/supplier-alignment-tracker">Code</a> · <a href="https://www.linkedin.com/in/parv-sharma23">LinkedIn</a></span>
+  <span>Target data: <a href="https://sciencebasedtargets.org/target-dashboard">Science Based Targets initiative</a>, retrieved 20 Dec 2026.</span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>
